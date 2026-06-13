@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI That Gives Bad Ideas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+        }
+        .card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 460px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        h2 { font-size: 24px; margin-bottom: 4px; text-align: center; }
+        p.hint { color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 24px; text-align: center; }
+        .chat-area {
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 16px;
+            min-height: 160px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .user-msg { color: #a0c4ff; margin-bottom: 10px; }
+        .ai-msg { color: #caffbf; margin-bottom: 10px; }
+        .ai-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+        .input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+        select {
+            flex: 1; padding: 11px 14px; font-size: 14px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px; color: white; outline: none; cursor: pointer;
+        }
+        select option { background: #302b63; }
+        button {
+            padding: 11px 22px; font-size: 14px; font-weight: bold;
+            background: rgba(255,255,255,0.18); color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px; cursor: pointer;
+        }
+        button:hover { background: rgba(255,255,255,0.3); transform: scale(1.04); }
+        .bottom-link { margin-top: 14px; font-size: 13px; text-align: center; }
+        .bottom-link a { color: rgba(255,255,255,0.45); cursor: pointer; }
+        .menu-trigger { position: fixed; top: 16px; right: 20px; font-size: 20px; color: rgba(255,255,255,0.06); cursor: pointer; }
+        .menu-trigger:hover { color: rgba(255,255,255,0.3); }
+        .menu-panel { position: fixed; top: 0; right: -310px; width: 290px; height: 100vh; background: rgba(5,5,20,0.98); border-left: 1px solid rgba(48,43,99,0.6); padding: 55px 18px 18px; transition: right 0.4s; z-index: 99; overflow-y: auto; }
+        .menu-panel.open { right: 0; }
+        .menu-panel h3 { color: #a0c4ff; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 16px 0 5px; border-bottom: 1px solid rgba(160,196,255,0.15); padding-bottom: 3px; }
+        .menu-panel a { display: block; color: #ccc; text-decoration: none; padding: 6px 10px; border-radius: 4px; font-size: 13px; }
+        .menu-panel a:hover { background: rgba(48,43,99,0.3); color: white; padding-left: 15px; }
+        .close-menu { position: absolute; top: 16px; right: 16px; background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="menu-trigger" id="menuTrigger">—</div>
+    <div class="menu-panel" id="menuPanel">
+        <button class="close-menu" onclick="closeMenu()">✕</button>
+        <h3>🎮 Main Games</h3>
+        <a href="game1.html">Number Guessing</a><a href="game2.html">Memory Game</a><a href="game3.html">Dice Battle</a><a href="game4.html">Number Ladder</a><a href="game5.html">Password Cracker</a><a href="game6.html">Alphabet Speed Tracker</a>
+        <h3>🎲 Quick Mini</h3>
+        <a href="game7.html">Coin Toss</a><a href="game8.html">Useless Dice</a><a href="game9.html">Luck Meter</a><a href="game10.html">Mystery Box</a>
+        <h3>🤪 Silly</h3>
+        <a href="game11.html">Daddy Jokes</a><a href="game12.html">Rock Appreciation</a><a href="game13.html">Excuse Generator</a><a href="game14.html">Useless Facts</a><a href="game15.html">Bad Ideas AI</a>
+        <h3>🧠 Fake</h3>
+        <a href="game16.html">Fake IQ Test</a><a href="game17.html">Fake Personality</a>
+        <h3>🐌 Chaos</h3>
+        <a href="game18.html">Slow Button</a><a href="game19.html">Does Nothing</a><a href="game20.html">Slow Internet</a>
+        <h3>🏠</h3><a href="index.html">← Home</a>
+    </div>
+
+    <div class="card">
+        <h2>🤖 AI That Gives Bad Ideas</h2>
+        <p class="hint">Ask a question. Get advice. Do NOT follow it.</p>
+        <div class="chat-area" id="chatArea">
+            <div class="ai-label">BadBot 3000™</div>
+            <div class="ai-msg">👋 Hello! I am BadBot 3000. I have solved exactly zero problems in my existence. Ask me anything.</div>
+        </div>
+        <div class="input-row">
+            <select id="questionSelect">
+                <option value="">— Pick a question —</option>
+                <option value="study">How do I study for exams?</option>
+                <option value="sleep">How do I sleep better?</option>
+                <option value="friends">How do I make more friends?</option>
+                <option value="money">How do I save money?</option>
+                <option value="productive">How do I be more productive?</option>
+                <option value="healthy">How do I eat healthier?</option>
+                <option value="exercise">How do I start exercising?</option>
+                <option value="stress">How do I deal with stress?</option>
+            </select>
+            <button onclick="getAdvice()">Ask</button>
+        </div>
+        <div class="bottom-link"><a onclick="goRandom()">→ Play a random game</a></div>
+    </div>
+
+    <script>
+        var badAdvice = {
+            study: [
+                "Simply do not study. The material will enter your brain through osmosis if you sleep on the textbook.",
+                "Highlight the entire book. Every word is equally important. You've learned nothing but it looks great.",
+                "Study 45 minutes before the exam. Adrenaline is free and legal.",
+                "Watch YouTube videos tangentially related to the subject and call it 'research.'"
+            ],
+            sleep: [
+                "Drink three espressos at 11pm. Then stare at your phone until 3am. Repeat daily.",
+                "Set seven alarms. Snooze all of them. Wake up feeling worse. This builds character.",
+                "Think about every embarrassing thing you've ever said. This is called 'relaxation.'",
+                "Just stop being tired. Problem solved."
+            ],
+            friends: [
+                "Send a meme at 2am with no context. Those who respond are your people.",
+                "Show up at someone's house uninvited with snacks. Works 40% of the time.",
+                "Just talk about yourself constantly. They'll remember you.",
+                "Make eye contact with a stranger for exactly 4 seconds. Friendship unlocked."
+            ],
+            money: [
+                "Spend all your money immediately so you're not tempted to waste it.",
+                "Invest in things you don't understand. The mystery keeps it exciting.",
+                "Buy one very large item instead of several small ones. This is called 'efficiency.'",
+                "Simply earn more money. You're welcome."
+            ],
+            productive: [
+                "Make a 47-item to-do list. Complete 1 item. Feel accomplished. Nap.",
+                "Rearrange your desk for 3 hours before starting work. This is called 'optimising your workflow.'",
+                "Open 30 browser tabs. Have a crisis. Close them all. Start fresh. Repeat.",
+                "Tell everyone you're very busy. This creates the feeling of productivity without any of the downsides."
+            ],
+            healthy: [
+                "Eat a salad once. You're now healthy. Reward yourself with cake. You earned it.",
+                "Drink one glass of water per day and post about it.",
+                "Simply identify all unhealthy foods as 'treats.' Treats don't count.",
+                "Put spinach in your smoothie. It negates the three cookies. Science."
+            ],
+            exercise: [
+                "Buy expensive gym clothes. Wear them around the house. Fitness achieved.",
+                "Think about going for a run. That's basically half the calories.",
+                "Do one push-up. Dramatically collapse. You tried. That's enough.",
+                "Download 4 fitness apps. Open none of them. Feel motivated anyway."
+            ],
+            stress: [
+                "Ignore the problem entirely until it goes away or becomes catastrophic. 50/50 odds.",
+                "Tell yourself it's fine. Keep telling yourself. Eventually you'll believe it or forget.",
+                "Make a pros and cons list. Lose the list. Start over. Give up.",
+                "Eat some snacks. There's nothing food can't temporarily solve."
+            ]
+        };
+
+        var questions = {
+            study: "How do I study for exams?",
+            sleep: "How do I sleep better?",
+            friends: "How do I make more friends?",
+            money: "How do I save money?",
+            productive: "How do I be more productive?",
+            healthy: "How do I eat healthier?",
+            exercise: "How do I start exercising?",
+            stress: "How do I deal with stress?"
+        };
+
+        var games = ["game1.html","game2.html","game3.html","game4.html","game5.html","game6.html","game7.html","game8.html","game9.html","game10.html","game11.html","game12.html","game13.html","game14.html","game15.html","game16.html","game17.html","game18.html","game19.html","game20.html"];
+
+        function goRandom() {
+            var others = games.filter(function(g) { return g !== "game15.html"; });
+            window.location.href = others[Math.floor(Math.random() * others.length)];
+        }
+
+        function getAdvice() {
+            var key = document.getElementById("questionSelect").value;
+            if (!key) return;
+
+            var responses = badAdvice[key];
+            var idx = Math.floor(Math.random() * responses.length);
+            var chat = document.getElementById("chatArea");
+
+            chat.innerHTML = "";
+
+            var userDiv = document.createElement("div");
+            userDiv.className = "user-msg";
+            userDiv.textContent = "👤 You: " + questions[key];
+            chat.appendChild(userDiv);
+
+            var label = document.createElement("div");
+            label.className = "ai-label";
+            label.textContent = "BadBot 3000™";
+            chat.appendChild(label);
+
+            var aiDiv = document.createElement("div");
+            aiDiv.className = "ai-msg";
+            aiDiv.textContent = "🤖 " + responses[idx];
+            chat.appendChild(aiDiv);
+
+            var disclaimer = document.createElement("div");
+            disclaimer.style.color = "rgba(255,255,255,0.3)";
+            disclaimer.style.fontSize = "11px";
+            disclaimer.style.marginTop = "12px";
+            disclaimer.textContent = "⚠️ BadBot 3000 is not responsible for any decisions made based on this advice.";
+            chat.appendChild(disclaimer);
+        }
+
+        document.getElementById("menuTrigger").onclick = function() {
+            document.getElementById("menuPanel").classList.add("open");
+        };
+        function closeMenu() { document.getElementById("menuPanel").classList.remove("open"); }
+    </script>
+</body>
+</html>

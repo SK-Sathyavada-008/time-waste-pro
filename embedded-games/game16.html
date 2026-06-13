@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake IQ Test</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 480px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+        }
+        h2 { font-size: 26px; color: #4facfe; margin-bottom: 4px; text-align: center; }
+        p.hint { color: #aaa; font-size: 13px; margin-bottom: 28px; text-align: center; }
+        .question { margin-bottom: 22px; }
+        .question p { font-size: 15px; color: #333; font-weight: bold; margin-bottom: 10px; }
+        .options label {
+            display: block;
+            background: #f7fbff;
+            border: 2px solid #e0eeff;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 7px;
+            cursor: pointer;
+            font-size: 14px; color: #555;
+        }
+        .options label:hover { border-color: #4facfe; background: #eef6ff; }
+        .options input { margin-right: 8px; }
+        button {
+            display: block; width: 100%; padding: 14px;
+            font-size: 17px; font-weight: bold;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white; border: none; border-radius: 10px; cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { opacity: 0.88; transform: scale(1.02); }
+        #result-area { text-align: center; margin-top: 20px; }
+        #iq-num { font-size: 72px; font-weight: bold; color: #4facfe; }
+        #iq-label { font-size: 20px; font-weight: bold; color: #333; margin: 8px 0; }
+        #iq-msg { font-size: 14px; color: #888; }
+        .bottom-link { margin-top: 16px; font-size: 13px; text-align: center; }
+        .bottom-link a { color: #4facfe; text-decoration: none; cursor: pointer; }
+        .menu-trigger { position: fixed; top: 16px; right: 20px; font-size: 20px; color: rgba(0,0,0,0.07); cursor: pointer; }
+        .menu-trigger:hover { color: rgba(0,0,0,0.3); }
+        .menu-panel { position: fixed; top: 0; right: -310px; width: 290px; height: 100vh; background: rgba(5,15,30,0.97); border-left: 1px solid rgba(79,172,254,0.4); padding: 55px 18px 18px; transition: right 0.4s; z-index: 99; overflow-y: auto; }
+        .menu-panel.open { right: 0; }
+        .menu-panel h3 { color: #4facfe; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 16px 0 5px; border-bottom: 1px solid rgba(79,172,254,0.2); padding-bottom: 3px; }
+        .menu-panel a { display: block; color: #ccc; text-decoration: none; padding: 6px 10px; border-radius: 4px; font-size: 13px; }
+        .menu-panel a:hover { background: rgba(79,172,254,0.12); color: white; padding-left: 15px; }
+        .close-menu { position: absolute; top: 16px; right: 16px; background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="menu-trigger" id="menuTrigger">—</div>
+    <div class="menu-panel" id="menuPanel">
+        <button class="close-menu" onclick="closeMenu()">✕</button>
+        <h3>🎮 Main Games</h3>
+        <a href="game1.html">Number Guessing</a><a href="game2.html">Memory Game</a><a href="game3.html">Dice Battle</a><a href="game4.html">Number Ladder</a><a href="game5.html">Password Cracker</a><a href="game6.html">Alphabet Speed Tracker</a>
+        <h3>🎲 Quick Mini</h3>
+        <a href="game7.html">Coin Toss</a><a href="game8.html">Useless Dice</a><a href="game9.html">Luck Meter</a><a href="game10.html">Mystery Box</a>
+        <h3>🤪 Silly</h3>
+        <a href="game11.html">Daddy Jokes</a><a href="game12.html">Rock Appreciation</a><a href="game13.html">Excuse Generator</a><a href="game14.html">Useless Facts</a><a href="game15.html">Bad Ideas AI</a>
+        <h3>🧠 Fake</h3>
+        <a href="game16.html">Fake IQ Test</a><a href="game17.html">Fake Personality</a>
+        <h3>🐌 Chaos</h3>
+        <a href="game18.html">Slow Button</a><a href="game19.html">Does Nothing</a><a href="game20.html">Slow Internet</a>
+        <h3>🏠</h3><a href="index.html">← Home</a>
+    </div>
+
+    <div class="card">
+        <h2>🧠 Fake IQ Test</h2>
+        <p class="hint">This test is 100% scientifically invalid. Your score is random. Enjoy.</p>
+
+        <div id="iqForm">
+            <div class="question">
+                <p>1. If you have 3 apples and eat 1, how many apples do you have?</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> 2</label>
+                    <label><input type="radio" name="q1" value="b"> 3 (The eaten one is in you)</label>
+                    <label><input type="radio" name="q1" value="c"> Apples are social constructs</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>2. A train leaves at 8am going 60km/h. What colour is the conductor's hat?</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> Blue</label>
+                    <label><input type="radio" name="q2" value="b"> This is not enough information</label>
+                    <label><input type="radio" name="q2" value="c"> Yes</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>3. Which of the following is NOT a planet?</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> Mars</label>
+                    <label><input type="radio" name="q3" value="b"> Jupiter</label>
+                    <label><input type="radio" name="q3" value="c"> My landlord</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>4. What is the sound of one hand clapping?</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> Silence</label>
+                    <label><input type="radio" name="q4" value="b"> *swish*</label>
+                    <label><input type="radio" name="q4" value="c"> I need a moment</label>
+                </div>
+            </div>
+            <div class="question">
+                <p>5. Choose a number between 1 and 10:</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> 7</label>
+                    <label><input type="radio" name="q5" value="b"> 3</label>
+                    <label><input type="radio" name="q5" value="c"> Potato</label>
+                </div>
+            </div>
+            <button type="button" onclick="calculateIQ()">Calculate My IQ 🧠</button>
+        </div>
+
+        <div id="result-area" style="display:none;">
+            <div id="iq-num"></div>
+            <div id="iq-label"></div>
+            <div id="iq-msg"></div>
+            <button type="button" onclick="retakeTest()" style="margin-top:16px; width:auto; padding:10px 24px; font-size:14px;">Retake Test</button>
+        </div>
+
+        <div class="bottom-link"><a onclick="goRandom()">→ Play a random game</a></div>
+    </div>
+
+    <script>
+        var iqResults = [
+            [60, 79, "Below Average", "Don't worry. IQ tests are made up anyway. You're probably great at parking."],
+            [80, 99, "Average", "Perfectly normal. 100% of people who are alive have an IQ. That includes you!"],
+            [100, 119, "Above Average", "Slightly smarter than some! Possibly. This test is fake so we can't confirm."],
+            [120, 139, "Superior", "Superior intellect detected! (This number was randomly generated.)"],
+            [140, 160, "Genius Level", "GENIUS! You answered questions on a silly website. Your potential is limitless."]
+        ];
+
+        var games = ["game1.html","game2.html","game3.html","game4.html","game5.html","game6.html","game7.html","game8.html","game9.html","game10.html","game11.html","game12.html","game13.html","game14.html","game15.html","game16.html","game17.html","game18.html","game19.html","game20.html"];
+
+        function goRandom() {
+            var others = games.filter(function(g) { return g !== "game16.html"; });
+            window.location.href = others[Math.floor(Math.random() * others.length)];
+        }
+
+        function calculateIQ() {
+            var iq = Math.floor(Math.random() * 101) + 60;
+            document.getElementById("iqForm").style.display = "none";
+            document.getElementById("result-area").style.display = "block";
+            document.getElementById("iq-num").textContent = iq;
+
+            for (var i = 0; i < iqResults.length; i++) {
+                if (iq >= iqResults[i][0] && iq <= iqResults[i][1]) {
+                    document.getElementById("iq-label").textContent = iqResults[i][2];
+                    document.getElementById("iq-msg").textContent = iqResults[i][3];
+                }
+            }
+        }
+
+        function retakeTest() {
+            document.getElementById("iqForm").style.display = "block";
+            document.getElementById("result-area").style.display = "none";
+        }
+
+        document.getElementById("menuTrigger").onclick = function() {
+            document.getElementById("menuPanel").classList.add("open");
+        };
+        function closeMenu() { document.getElementById("menuPanel").classList.remove("open"); }
+    </script>
+</body>
+</html>
